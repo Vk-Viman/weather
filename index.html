@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Weather App</h1>
+            <button id="theme-toggle" class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="city-input" 
+                        placeholder="Enter city name..."
+                        class="city-input"
+                    >
+                    <button id="search-btn" class="search-btn">
+                        <i class="fas fa-search"></i> Get Weather
+                    </button>
+                </div>
+            </div>
+
+            <div class="weather-display" id="weather-display" style="display: none;">
+                <div class="weather-card">
+                    <div class="city-info">
+                        <h2 id="city-name"></h2>
+                        <p id="city-country"></p>
+                    </div>
+                    <div class="weather-info">
+                        <div class="temperature">
+                            <span id="temperature"></span>°C
+                        </div>
+                        <div class="condition">
+                            <i id="weather-icon" class="weather-icon"></i>
+                            <span id="weather-description"></span>
+                        </div>
+                        <div class="details">
+                            <div class="detail-item">
+                                <i class="fas fa-tint"></i>
+                                <span>Humidity: <span id="humidity"></span>%</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-wind"></i>
+                                <span>Wind: <span id="wind-speed"></span> km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="favorite-btn" class="favorite-btn">
+                        <i class="far fa-heart"></i> Add to Favorites
+                    </button>
+                </div>
+            </div>
+
+            <div class="favorites-section">
+                <h3><i class="fas fa-heart"></i> Favorite Cities</h3>
+                <div class="favorites-list" id="favorites-list">
+                    <p class="no-favorites">No favorite cities yet. Search for a city and add it to your favorites!</p>
+                </div>
+            </div>
+        </main>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <div class="error" id="error" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
